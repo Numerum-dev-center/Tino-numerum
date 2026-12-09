@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const axiosClient = axios.create({
-  baseURL: 'http://localhost:3001',
+  baseURL: 'http://mockapi.io',
   headers: {
     'Content-Type': 'application/json',
   },
