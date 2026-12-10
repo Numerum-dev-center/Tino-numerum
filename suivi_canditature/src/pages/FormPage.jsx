@@ -5,8 +5,10 @@ import {
   getApplicationById,
   updateApplication,
 } from '../api/applicationsApi';
+import { useAuth } from '../context/useAuth';
 
 function FormPage() {
+  const { user } = useAuth();
   // 1. Outils de navigation et de lecture de l'URL
   const { id } = useParams(); // Récupère ":id" si on est sur /modifier/:id (sinon undefined)
   const navigate = useNavigate(); // Permet de rediriger vers l'accueil après validation
@@ -46,8 +48,7 @@ function FormPage() {
         // Modification (PATCH)
         await updateApplication(id, applicationData);
       } else {
-        // Création (POST)
-        await createApplication(applicationData);
+        await createApplication({ ...applicationData, userId: user.id });
       }
 
       // Une fois enregistré dans db.json, on retourne sur la page d'accueil

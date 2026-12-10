@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { getAllApplications, deleteApplication } from '../api/applicationsApi';
 import ApplicationCard from '../components/ApplicationCard';
+import { useAuth } from '../context/useAuth';
 
 function HomePage() {
+  const { user } = useAuth();
   // 1. La mémoire locale de la page (vide au départ)
   const [applications, setApplications] = useState([]);
 
@@ -11,14 +13,14 @@ function HomePage() {
     const fetchApplications = async () => {
       try {
         const data = await getAllApplications();
-        setApplications(data); // On remplit la mémoire locale avec la réponse
+        setApplications(data.filter((app) => app.userId === user.id));
       } catch (error) {
         console.error('Erreur lors du chargement :', error);
       }
     };
 
     fetchApplications();
-  }, []); // [] signifie : exécuter une seule fois quand la page s'affiche
+  }, [user.id]);
 
   // 3. Fonction déclenchée quand on clique sur "Supprimer"
   const handleDelete = async (id) => {
