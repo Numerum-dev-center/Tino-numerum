@@ -16,7 +16,7 @@ export const createApplication = async (newApp) => {
 };
 
 export const updateApplication = async (id, updatedFields) => {
-  const response = await axiosClient.patch(`/applications/${id}`, updatedFields);
+  const response = await axiosClient.put(`/applications/${id}`, updatedFields);
   return response.data;
 };
 

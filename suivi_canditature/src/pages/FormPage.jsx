@@ -45,7 +45,7 @@ function FormPage() {
 
     try {
       if (isEditMode) {
-        // Modification (PATCH)
+        // Modification (PUT)
         await updateApplication(id, applicationData);
       } else {
         await createApplication({ ...applicationData, userId: user.id });
